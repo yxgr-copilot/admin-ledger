@@ -8,7 +8,7 @@ import { getDashboard } from '@/api/admin'
 export default function DashboardPage() {
   const { data, isLoading } = useQuery({
     queryKey: ['dashboard'],
-    queryFn: () => getDashboard().then((res) => res.data),
+    queryFn: () => getDashboard().then((res: any) => res.data),
   })
 
   return (

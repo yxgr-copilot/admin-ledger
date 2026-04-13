@@ -60,10 +60,11 @@ export default function CategoryPage() {
       columns={columns}
       rowKey="id"
       request={async () => {
-        const res = await getCategoryList()
+        const res: any = await getCategoryList()
+        const list: CategoryItem[] = res.data || []
         return {
-          data: res.data as unknown as CategoryItem[],
-          total: (res.data as unknown as CategoryItem[]).length,
+          data: list,
+          total: list.length,
           success: true,
         }
       }}

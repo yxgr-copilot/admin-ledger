@@ -54,12 +54,12 @@ export default function RecordPage() {
       columns={columns}
       rowKey="id"
       request={async (params) => {
-        const res = await getRecordList({
+        const res: any = await getRecordList({
           page: params.current ?? 1,
           size: params.pageSize ?? 20,
           type: params.type,
         })
-        return { data: res.data.list, total: res.data.total, success: true }
+        return { data: res.data?.list || [], total: res.data?.total || 0, success: true }
       }}
     />
   )

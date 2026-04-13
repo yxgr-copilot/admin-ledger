@@ -79,24 +79,19 @@ export default function UserPage() {
       columns={columns}
       rowKey="id"
       request={async (params) => {
-        const res = await getUserList({
+        const res: any = await getUserList({
           page: params.current ?? 1,
           size: params.pageSize ?? 20,
           keyword: params.keyword,
         })
         return {
-          data: res.data.list,
-          total: res.data.total,
+          data: res.data?.list || [],
+          total: res.data?.total || 0,
           success: true,
         }
       }}
       search={{
         labelWidth: 'auto',
-      }}
-      form={{
-        columns: [
-          { title: '搜索', dataIndex: 'keyword', fieldProps: { placeholder: '用户名/邮箱/手机号/UUID' } },
-        ],
       }}
       toolBarRender={false}
     />

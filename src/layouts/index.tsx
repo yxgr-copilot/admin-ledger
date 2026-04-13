@@ -94,7 +94,6 @@ export default function AdminLayout() {
         <a onClick={() => item.path && navigate(item.path)}>{dom}</a>
       )}
       rightContentRender={rightActionsRender}
-      headerTheme="light"
       style={{ minHeight: '100vh' }}
     >
       <Outlet />

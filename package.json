@@ -10,29 +10,30 @@
     "lint": "eslint . --ext ts,tsx"
   },
   "dependencies": {
+    "@ant-design/icons": "^5.5.0",
+    "@ant-design/pro-components": "^2.8.0",
+    "@ant-design/pro-form": "^2.30.0",
+    "@ant-design/pro-layout": "^7.21.0",
+    "@ant-design/pro-table": "^3.16.0",
+    "@tanstack/react-query": "^5.62.0",
+    "antd": "^5.23.0",
+    "axios": "^1.7.0",
+    "dayjs": "^1.11.0",
+    "echarts": "^5.5.0",
+    "echarts-for-react": "^3.0.2",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "react-router-dom": "^7.0.0",
-    "antd": "^5.23.0",
-    "@ant-design/icons": "^5.5.0",
-    "@ant-design/pro-components": "^2.8.0",
-    "@ant-design/pro-layout": "^7.21.0",
-    "@ant-design/pro-table": "^3.16.0",
-    "@ant-design/pro-form": "^2.30.0",
-    "zustand": "^5.0.0",
-    "@tanstack/react-query": "^5.62.0",
-    "axios": "^1.7.0",
-    "echarts": "^5.5.0",
-    "echarts-for-react": "^3.0.2",
-    "dayjs": "^1.11.0"
+    "zustand": "^5.0.0"
   },
   "devDependencies": {
+    "@types/node": "^22.0.0",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
     "@vitejs/plugin-react": "^4.3.0",
     "typescript": "~5.7.0",
     "vite": "^6.0.0",
-    "@types/node": "^22.0.0"
+    "vite-tsconfig-paths": "^6.1.1"
   },
   "packageManager": "pnpm@10.8.0+sha512.0e82714d1b5b43c74610193cb20734897c1d00de89d0e18420aebc5977fa13d780a9cb05734624e81ebd81cc876cd464794850641c48b9544326b5622ca29971"
 }
