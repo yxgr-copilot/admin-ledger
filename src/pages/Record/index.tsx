@@ -1,0 +1,66 @@
+// src/pages/Record/index.tsx
+// 记录管理页面
+import { ProTable } from '@ant-design/pro-components'
+import type { ProColumns } from '@ant-design/pro-components'
+import { Button, Tag, message, Popconfirm } from 'antd'
+import { getRecordList, deleteRecord } from '@/api/admin'
+import type { RecordItem } from '@/api/admin'
+
+export default function RecordPage() {
+  const columns: ProColumns<RecordItem>[] = [
+    { title: 'ID', dataIndex: 'id', width: 80 },
+    { title: '用户', dataIndex: 'username', width: 120 },
+    { title: '标题', dataIndex: 'title', ellipsis: true },
+    {
+      title: '金额',
+      dataIndex: 'amount',
+      width: 120,
+      render: (_, record) => (
+        <span style={{ color: record.type === 'income' ? '#52c41a' : '#ff4d4f', fontWeight: 'bold' }}>
+          {record.type === 'income' ? '+' : '-'}¥{record.amount.toFixed(2)}
+        </span>
+      ),
+    },
+    {
+      title: '类型',
+      dataIndex: 'type',
+      width: 80,
+      render: (_, record) => (
+        <Tag color={record.type === 'income' ? 'green' : 'red'}>
+          {record.type === 'income' ? '收入' : '支出'}
+        </Tag>
+      ),
+    },
+    { title: '分类', dataIndex: 'category_name', width: 100 },
+    { title: '日期', dataIndex: 'record_date', width: 120 },
+    {
+      title: '操作',
+      valueType: 'option',
+      width: 80,
+      render: (_, record) => (
+        <Popconfirm
+          title="确定删除？"
+          onConfirm={() => deleteRecord(record.id).then(() => message.success('删除成功'))}
+        >
+          <Button type="link" size="small" danger>删除</Button>
+        </Popconfirm>
+      ),
+    },
+  ]
+
+  return (
+    <ProTable<RecordItem>
+      headerTitle="记录管理"
+      columns={columns}
+      rowKey="id"
+      request={async (params) => {
+        const res = await getRecordList({
+          page: params.current ?? 1,
+          size: params.pageSize ?? 20,
+          type: params.type,
+        })
+        return { data: res.data.list, total: res.data.total, success: true }
+      }}
+    />
+  )
+}
