@@ -12,12 +12,10 @@ export interface LoginParams {
 
 export interface LoginResult {
   token: string
-  admin: {
-    id: number
-    username: string
-    roles: string[]
-    permissions: string[]
-  }
+  admin_id: number
+  username: string
+  roles: string[]
+  permissions: string[]
 }
 
 export interface DashboardData {

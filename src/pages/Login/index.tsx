@@ -17,7 +17,13 @@ export default function LoginPage() {
   const loginMutation = useMutation({
     mutationFn: adminLogin,
     onSuccess: (data) => {
-      login(data.token, data.admin)
+      // 后端返回: {token, admin_id, username, roles, permissions}
+      login(data.token, {
+        id: data.admin_id,
+        username: data.username,
+        roles: data.roles || [],
+        permissions: data.permissions || [],
+      })
       message.success('登录成功')
       navigate('/dashboard', { replace: true })
     },

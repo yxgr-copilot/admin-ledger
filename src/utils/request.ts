@@ -28,12 +28,13 @@ request.interceptors.request.use(
 // 响应拦截器：统一处理错误
 request.interceptors.response.use(
   (response) => {
-    const { data } = response
+    const res = response.data
     // 业务状态码非200，抛出错误
-    if (data.code !== 200) {
-      return Promise.reject(new Error(data.message || '请求失败'))
+    if (res.code !== 200) {
+      return Promise.reject(new Error(res.message || '请求失败'))
     }
-    return data
+    // 返回内层 data（业务数据）
+    return res.data
   },
   (error) => {
     // 401 未认证，自动登出
