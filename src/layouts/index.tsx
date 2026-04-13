@@ -104,7 +104,7 @@ export default function AdminLayout() {
   return (
     <ProLayout
       title="Ledger Admin"
-      logo={<span style={{ fontSize: 22 }}>📒</span>}
+      logo={<span style={{ fontSize: 22, color: '#1677ff' }}><DashboardOutlined /></span>}
       layout="mix"
       fixSiderbar
       contentWidth="Fluid"

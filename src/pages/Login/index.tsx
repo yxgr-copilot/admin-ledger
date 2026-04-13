@@ -1,7 +1,7 @@
 // src/pages/Login/index.tsx
 // 管理员登录页面 - 现代化设计
 import { LoginForm, ProFormText } from '@ant-design/pro-components'
-import { LockOutlined, UserOutlined } from '@ant-design/icons'
+import { LockOutlined, UserOutlined, DashboardOutlined, TeamOutlined, SafetyCertificateOutlined } from '@ant-design/icons'
 import { message } from 'antd'
 import { useNavigate } from 'react-router-dom'
 import { useMutation } from '@tanstack/react-query'
@@ -67,7 +67,9 @@ export default function LoginPage() {
         }} />
 
         <div style={{ textAlign: 'center', color: '#fff', zIndex: 1 }}>
-          <div style={{ fontSize: 72, marginBottom: 16 }}>📒</div>
+          <div style={{ fontSize: 72, marginBottom: 16, color: 'rgba(255,255,255,0.9)' }}>
+            <DashboardOutlined />
+          </div>
           <h1 style={{ fontSize: 36, fontWeight: 700, margin: 0, letterSpacing: 2 }}>
             Ledger Admin
           </h1>
@@ -82,9 +84,9 @@ export default function LoginPage() {
             fontSize: 13,
             opacity: 0.7,
           }}>
-            <span>📊 数据大盘</span>
-            <span>👥 用户管理</span>
-            <span>🛡️ RBAC权限</span>
+            <span><DashboardOutlined style={{ marginRight: 4 }} />数据大盘</span>
+            <span><TeamOutlined style={{ marginRight: 4 }} />用户管理</span>
+            <span><SafetyCertificateOutlined style={{ marginRight: 4 }} />RBAC权限</span>
           </div>
         </div>
       </div>
@@ -100,7 +102,7 @@ export default function LoginPage() {
         <div style={{ width: 360 }}>
           <div style={{ marginBottom: 40 }}>
             <h2 style={{ fontSize: 24, fontWeight: 600, margin: 0, color: '#1a1a1a' }}>
-              欢迎回来 👋
+              欢迎回来
             </h2>
             <p style={{ color: '#999', marginTop: 8, fontSize: 14 }}>
               请登录管理员账号

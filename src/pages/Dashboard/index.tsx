@@ -10,6 +10,9 @@ import {
   MobileOutlined,
   ArrowUpOutlined,
   ArrowDownOutlined,
+  LineChartOutlined,
+  AccountBookOutlined,
+  PieChartOutlined,
 } from '@ant-design/icons'
 import ReactECharts from 'echarts-for-react'
 import { getDashboard, getDashboardTrend, getDashboardCategory, getDashboardDevice } from '@/api/admin'
@@ -372,7 +375,7 @@ export default function DashboardPage() {
         {/* 用户/记录趋势 */}
         <Col xs={24} lg={12}>
           <Card
-            title={<span style={{ fontWeight: 600 }}>📈 用户 & 记录趋势</span>}
+            title={<span style={{ fontWeight: 600 }}><LineChartOutlined style={{ marginRight: 6 }} />用户 & 记录趋势</span>}
             bordered={false}
             style={{ borderRadius: 16 }}
             bodyStyle={{ padding: '12px 16px 8px' }}
@@ -394,7 +397,7 @@ export default function DashboardPage() {
         {/* 收支趋势 */}
         <Col xs={24} lg={12}>
           <Card
-            title={<span style={{ fontWeight: 600 }}>💰 收支趋势</span>}
+            title={<span style={{ fontWeight: 600 }}><AccountBookOutlined style={{ marginRight: 6 }} />收支趋势</span>}
             bordered={false}
             style={{ borderRadius: 16 }}
             bodyStyle={{ padding: '12px 16px 8px' }}
@@ -408,7 +411,7 @@ export default function DashboardPage() {
         {/* 分类占比 */}
         <Col xs={24} lg={12}>
           <Card
-            title={<span style={{ fontWeight: 600 }}>🏷️ 分类占比</span>}
+            title={<span style={{ fontWeight: 600 }}><PieChartOutlined style={{ marginRight: 6 }} />分类占比</span>}
             bordered={false}
             style={{ borderRadius: 16 }}
             bodyStyle={{ padding: '12px 16px 8px' }}
@@ -431,7 +434,7 @@ export default function DashboardPage() {
         {/* 设备分布 */}
         <Col xs={24} lg={12}>
           <Card
-            title={<span style={{ fontWeight: 600 }}>📱 设备分布</span>}
+            title={<span style={{ fontWeight: 600 }}><MobileOutlined style={{ marginRight: 6 }} />设备分布</span>}
             bordered={false}
             style={{ borderRadius: 16 }}
             bodyStyle={{ padding: '12px 16px 8px' }}
