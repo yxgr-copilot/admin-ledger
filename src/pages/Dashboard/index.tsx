@@ -108,6 +108,13 @@ export default function DashboardPage() {
     },
   ]
 
+  // 格式化日期标签（截取 YYYY-MM-DD 部分）
+  const formatLabels = (items: any[] | undefined) =>
+    (items || []).map((t: any) => {
+      const label = t.label || ''
+      return label.length > 10 ? label.substring(0, 10) : label
+    })
+
   // 趋势图配置
   const trendOption = {
     tooltip: {
@@ -124,7 +131,7 @@ export default function DashboardPage() {
     grid: { left: 50, right: 30, top: 60, bottom: 30 },
     xAxis: {
       type: 'category',
-      data: trend?.user_trend?.map((t: any) => t.label) || [],
+      data: formatLabels(trend?.user_trend),
       axisLine: { lineStyle: { color: '#eee' } },
       axisLabel: { color: '#999', fontSize: 11 },
     },
@@ -197,7 +204,7 @@ export default function DashboardPage() {
     grid: { left: 60, right: 30, top: 60, bottom: 30 },
     xAxis: {
       type: 'category',
-      data: trend?.income_trend?.map((t: any) => t.label) || [],
+      data: formatLabels(trend?.income_trend),
       axisLine: { lineStyle: { color: '#eee' } },
       axisLabel: { color: '#999', fontSize: 11 },
     },
@@ -316,7 +323,7 @@ export default function DashboardPage() {
   }
 
   return (
-    <div style={{ padding: 24 }}>
+    <div style={{ padding: '16px 20px' }}>
       {/* ===== 概览卡片 ===== */}
       <Row gutter={[16, 16]}>
         {cards.map((card, index) => (
@@ -328,8 +335,9 @@ export default function DashboardPage() {
                 borderRadius: 16,
                 overflow: 'hidden',
                 position: 'relative',
+                height: 130,
               }}
-              bodyStyle={{ padding: '20px 20px 16px' }}
+              bodyStyle={{ padding: '20px 20px 16px', height: '100%' }}
             >
               <div style={{
                 position: 'absolute',

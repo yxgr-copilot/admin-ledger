@@ -43,7 +43,22 @@ img {
   vertical-align: middle;
 }
 
-/* Ant Design 卡片全局美化 */
+/* ===== ProLayout 内容区边距修复 ===== */
+.ant-pro-basicLayout-content {
+  margin: 0 !important;
+}
+
+.ant-pro-basicLayout-children-content {
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.ant-pro-page-container-children-content {
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+/* ===== Ant Design 全局美化 ===== */
 .ant-card {
   border-radius: 12px !important;
   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04) !important;
@@ -55,7 +70,6 @@ img {
   transition: box-shadow 0.3s ease;
 }
 
-/* 表格美化 */
 .ant-table {
   border-radius: 12px !important;
   overflow: hidden;
@@ -66,17 +80,14 @@ img {
   font-weight: 600 !important;
 }
 
-/* 按钮圆角 */
 .ant-btn {
   border-radius: 8px !important;
 }
 
-/* Tag 圆角 */
 .ant-tag {
   border-radius: 6px !important;
 }
 
-/* 输入框圆角 */
 .ant-input,
 .ant-input-affix-wrapper,
 .ant-select-selector {
@@ -98,7 +109,6 @@ img {
   background: transparent;
 }
 
-/* 侧边栏美化 */
 .ant-layout-sider {
   background: #001529 !important;
 }
