@@ -22,11 +22,21 @@ interface AuthState {
 
 // 从 localStorage 恢复初始状态
 const savedToken = localStorage.getItem('admin_token')
-const savedInfo = localStorage.getItem('admin_info')
+
+// 安全地解析存储的管理员信息，避免 "undefined" 等非法JSON导致报错
+let savedAdminInfo: AdminInfo | null = null
+try {
+  const raw = localStorage.getItem('admin_info')
+  if (raw && raw !== 'undefined' && raw !== 'null') {
+    savedAdminInfo = JSON.parse(raw)
+  }
+} catch {
+  localStorage.removeItem('admin_info')
+}
 
 export const useAuthStore = create<AuthState>((set, get) => ({
   token: savedToken || null,
-  adminInfo: savedInfo ? JSON.parse(savedInfo) : null,
+  adminInfo: savedAdminInfo,
 
   // 登录：保存 Token 和管理员信息
   login: (token, info) => {
