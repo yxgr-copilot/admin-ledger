@@ -101,5 +101,24 @@ img {
 }
 
 .ant-layout-sider {
-  background: #001529 !important;
+  background: #fff !important;
+}
+
+.ant-layout-sider .ant-menu {
+  background: #fff !important;
+  color: #333 !important;
+}
+
+.ant-layout-sider .ant-menu-item,
+.ant-layout-sider .ant-menu-submenu-title {
+  color: #333 !important;
+}
+
+.ant-layout-sider .ant-menu-item-selected {
+  color: #1677ff !important;
+  background: #e6f4ff !important;
+}
+
+.ant-layout-sider .ant-menu-item:hover {
+  color: #1677ff !important;
 }

@@ -108,6 +108,7 @@ export default function AdminLayout() {
       layout="mix"
       fixSiderbar
       contentWidth="Fluid"
+      navTheme="light"
       route={{ path: '/', routes: menuData }}
       location={{ pathname: location.pathname }}
       menuItemRender={(item, dom) => (
