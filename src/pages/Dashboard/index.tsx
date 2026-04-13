@@ -323,7 +323,7 @@ export default function DashboardPage() {
   }
 
   return (
-    <div style={{ padding: '16px 20px' }}>
+    <div>
       {/* ===== 概览卡片 ===== */}
       <Row gutter={[16, 16]}>
         {cards.map((card, index) => (
