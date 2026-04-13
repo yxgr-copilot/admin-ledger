@@ -44,18 +44,9 @@ img {
 }
 
 /* ===== ProLayout 内容区边距修复 ===== */
-.ant-pro-basicLayout-content {
-  margin: 0 !important;
-}
-
-.ant-pro-basicLayout-children-content {
-  margin: 0 !important;
-  padding: 16px !important;
-}
-
-.ant-pro-page-container-children-content {
-  margin: 0 !important;
-  padding: 0 !important;
+.ant-pro-layout .ant-pro-layout-content {
+  padding-block: 16px !important;
+  padding-inline: 20px !important;
 }
 
 /* ===== Ant Design 全局美化 ===== */
