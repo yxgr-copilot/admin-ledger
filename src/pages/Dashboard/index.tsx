@@ -128,7 +128,7 @@ export default function DashboardPage() {
       top: 10,
       textStyle: { color: '#666' },
     },
-    grid: { left: 50, right: 30, top: 60, bottom: 30 },
+    grid: { left: 40, right: 16, top: 50, bottom: 20 },
     xAxis: {
       type: 'category',
       data: formatLabels(trend?.user_trend),
@@ -201,7 +201,7 @@ export default function DashboardPage() {
       },
     },
     legend: { data: ['收入', '支出'], top: 10, textStyle: { color: '#666' } },
-    grid: { left: 60, right: 30, top: 60, bottom: 30 },
+    grid: { left: 50, right: 16, top: 50, bottom: 20 },
     xAxis: {
       type: 'category',
       data: formatLabels(trend?.income_trend),
@@ -375,6 +375,7 @@ export default function DashboardPage() {
             title={<span style={{ fontWeight: 600 }}>📈 用户 & 记录趋势</span>}
             bordered={false}
             style={{ borderRadius: 16 }}
+            bodyStyle={{ padding: '12px 16px 8px' }}
             extra={
               <Segmented
                 options={['7天', '30天', '全部']}
@@ -396,6 +397,7 @@ export default function DashboardPage() {
             title={<span style={{ fontWeight: 600 }}>💰 收支趋势</span>}
             bordered={false}
             style={{ borderRadius: 16 }}
+            bodyStyle={{ padding: '12px 16px 8px' }}
           >
             <Spin spinning={loadingTrend}>
               <ReactECharts option={incomeExpenseOption} style={{ height: 300 }} />
@@ -409,6 +411,7 @@ export default function DashboardPage() {
             title={<span style={{ fontWeight: 600 }}>🏷️ 分类占比</span>}
             bordered={false}
             style={{ borderRadius: 16 }}
+            bodyStyle={{ padding: '12px 16px 8px' }}
             extra={
               <Segmented
                 options={[
@@ -431,6 +434,7 @@ export default function DashboardPage() {
             title={<span style={{ fontWeight: 600 }}>📱 设备分布</span>}
             bordered={false}
             style={{ borderRadius: 16 }}
+            bodyStyle={{ padding: '12px 16px 8px' }}
             extra={
               <Space>
                 {(deviceData || []).map((d: any) => (
