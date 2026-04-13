@@ -9,6 +9,7 @@ import { ConfigProvider, App as AntApp } from 'antd'
 import zhCN from 'antd/locale/zh_CN'
 import 'dayjs/locale/zh-cn'
 import App from './App'
+import './styles/reset.css'
 
 // React Query 客户端配置
 // 用于管理服务端状态（缓存、重试、自动刷新等）
