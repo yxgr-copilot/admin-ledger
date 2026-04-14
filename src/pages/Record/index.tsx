@@ -5,6 +5,7 @@ import type { ProColumns } from '@ant-design/pro-components'
 import { Button, Tag, message, Popconfirm } from 'antd'
 import { getRecordList, deleteRecord } from '@/api/admin'
 import type { RecordItem } from '@/api/admin'
+import { formatDate } from '@/utils/date'
 
 export default function RecordPage() {
   const columns: ProColumns<RecordItem>[] = [
@@ -32,7 +33,7 @@ export default function RecordPage() {
       ),
     },
     { title: '分类', dataIndex: 'category_name', width: 100 },
-    { title: '日期', dataIndex: 'record_date', width: 120 },
+    { title: '日期', dataIndex: 'record_date', width: 120, render: (_, r) => formatDate(r.record_date) },
     {
       title: '操作',
       valueType: 'option',

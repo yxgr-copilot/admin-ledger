@@ -4,6 +4,7 @@ import { ProTable } from '@ant-design/pro-components'
 import type { ProColumns } from '@ant-design/pro-components'
 import { Button, Tag, message, Popconfirm } from 'antd'
 import { PlusOutlined } from '@ant-design/icons'
+import { formatShortDateTime } from '@/utils/date'
 
 export default function AdminPage() {
   const columns: ProColumns[] = [
@@ -26,7 +27,7 @@ export default function AdminPage() {
         </Tag>
       ),
     },
-    { title: '创建时间', dataIndex: 'created_at', valueType: 'dateTime', width: 170 },
+    { title: '创建时间', dataIndex: 'created_at', width: 170, render: (_, r: any) => formatShortDateTime(r.created_at) },
     {
       title: '操作',
       valueType: 'option',

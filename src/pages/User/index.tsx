@@ -6,6 +6,7 @@ import type { ProColumns } from '@ant-design/pro-components'
 import { Button, Tag, message, Popconfirm } from 'antd'
 import { getUserList, updateUserStatus, deleteUser } from '@/api/admin'
 import type { UserItem } from '@/api/admin'
+import { formatShortDateTime } from '@/utils/date'
 
 export default function UserPage() {
   // 表格列定义
@@ -43,7 +44,7 @@ export default function UserPage() {
         </Tag>
       ),
     },
-    { title: '注册时间', dataIndex: 'created_at', valueType: 'dateTime', width: 170 },
+    { title: '注册时间', dataIndex: 'created_at', width: 170, render: (_, r) => formatShortDateTime(r.created_at) },
     {
       title: '操作',
       valueType: 'option',
