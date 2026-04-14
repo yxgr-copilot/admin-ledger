@@ -2,6 +2,7 @@
 // 应用入口文件
 // 初始化 React、路由、Ant Design、React Query
 import React from 'react'
+import '@ant-design/v5-patch-for-react-19'
 import ReactDOM from 'react-dom/client'
 import { BrowserRouter } from 'react-router-dom'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
