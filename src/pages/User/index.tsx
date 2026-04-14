@@ -11,7 +11,15 @@ import { formatShortDateTime } from '@/utils/date'
 export default function UserPage() {
   // 表格列定义
   const columns: ProColumns<UserItem>[] = [
-    { title: 'ID', dataIndex: 'id', width: 80, search: false },
+    {
+      title: '序号',
+      valueType: 'index',
+      width: 60,
+      render: (_, __, index, action) => {
+        const { current = 1, pageSize = 20 } = action?.pageInfo || {}
+        return (current - 1) * pageSize + index + 1
+      },
+    },
     {
       title: '关键词',
       dataIndex: 'keyword',

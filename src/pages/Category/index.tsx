@@ -9,7 +9,12 @@ import type { CategoryItem } from '@/api/admin'
 
 export default function CategoryPage() {
   const columns: ProColumns<CategoryItem>[] = [
-    { title: 'ID', dataIndex: 'id', width: 80 },
+    {
+      title: '序号',
+      valueType: 'index',
+      width: 60,
+      render: (_, __, index) => index + 1,
+    },
     { title: '名称', dataIndex: 'name' },
     { title: '图标', dataIndex: 'icon', width: 120 },
     {

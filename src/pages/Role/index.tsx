@@ -7,7 +7,12 @@ import { PlusOutlined } from '@ant-design/icons'
 
 export default function RolePage() {
   const columns: ProColumns[] = [
-    { title: 'ID', dataIndex: 'id', width: 80 },
+    {
+      title: '序号',
+      valueType: 'index',
+      width: 60,
+      render: (_, __, index) => index + 1,
+    },
     { title: '角色名称', dataIndex: 'name' },
     { title: '标识', dataIndex: 'code', copyable: true },
     { title: '描述', dataIndex: 'description', ellipsis: true },

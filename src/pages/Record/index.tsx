@@ -9,7 +9,15 @@ import { formatDate } from '@/utils/date'
 
 export default function RecordPage() {
   const columns: ProColumns<RecordItem>[] = [
-    { title: 'ID', dataIndex: 'id', width: 80, search: false },
+    {
+      title: '序号',
+      valueType: 'index',
+      width: 60,
+      render: (_, __, index, action) => {
+        const { current = 1, pageSize = 20 } = action?.pageInfo || {}
+        return (current - 1) * pageSize + index + 1
+      },
+    },
     { title: '用户', dataIndex: 'username', width: 120, search: false },
     {
       title: '关键词',

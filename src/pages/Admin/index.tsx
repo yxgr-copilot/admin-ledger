@@ -8,7 +8,15 @@ import { formatShortDateTime } from '@/utils/date'
 
 export default function AdminPage() {
   const columns: ProColumns[] = [
-    { title: 'ID', dataIndex: 'id', width: 80 },
+    {
+      title: '序号',
+      valueType: 'index',
+      width: 60,
+      render: (_, __, index, action) => {
+        const { current = 1, pageSize = 20 } = action?.pageInfo || {}
+        return (current - 1) * pageSize + index + 1
+      },
+    },
     { title: '用户名', dataIndex: 'username' },
     {
       title: '角色',
