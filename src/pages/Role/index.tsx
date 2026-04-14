@@ -69,37 +69,40 @@ export default function RolePage() {
       title: '操作',
       valueType: 'option',
       width: 150,
-      render: (_, record: any) => [
-        <ModalForm
-          key="edit"
-          title="编辑角色"
-          trigger={<Button type="link" size="small">编辑</Button>}
-          initialValues={{
-            name: record.name,
-            description: record.description,
-            permissions: record.permissions,
-          }}
-          onFinish={async (values) => {
-            await updateRole(record.id, {
-              name: values.name,
-              description: values.description,
-              permissions: values.permissions,
-            })
-            message.success('更新成功')
-            queryClient.invalidateQueries({ queryKey: ['role-list'] })
-            return true
-          }}
-        >
-          <ProFormText name="name" label="角色名称" rules={[{ required: true }]} />
-          <ProFormText name="description" label="描述" />
-          <ProFormSelect
-            name="permissions"
-            label="权限"
-            mode="multiple"
-            options={permissionOptions}
-          />
-        </ModalForm>,
-        !record.is_preset && (
+      render: (_, record: any) => {
+        if (record.is_preset) {
+          return <Tag color="blue">预设</Tag>
+        }
+        return [
+          <ModalForm
+            key="edit"
+            title="编辑角色"
+            trigger={<Button type="link" size="small">编辑</Button>}
+            initialValues={{
+              name: record.name,
+              description: record.description,
+              permissions: record.permissions,
+            }}
+            onFinish={async (values) => {
+              await updateRole(record.id, {
+                name: values.name,
+                description: values.description,
+                permissions: values.permissions,
+              })
+              message.success('更新成功')
+              queryClient.invalidateQueries({ queryKey: ['role-list'] })
+              return true
+            }}
+          >
+            <ProFormText name="name" label="角色名称" rules={[{ required: true }]} />
+            <ProFormText name="description" label="描述" />
+            <ProFormSelect
+              name="permissions"
+              label="权限"
+              mode="multiple"
+              options={permissionOptions}
+            />
+          </ModalForm>,
           <Popconfirm
             key="delete"
             title="确定删除该角色？"
@@ -110,9 +113,9 @@ export default function RolePage() {
             }}
           >
             <Button type="link" size="small" danger>删除</Button>
-          </Popconfirm>
-        ),
-      ],
+          </Popconfirm>,
+        ]
+      },
     },
   ]
 
