@@ -13,7 +13,7 @@ export default function UserPage() {
   const columns: ProColumns<UserItem>[] = [
     { title: 'ID', dataIndex: 'id', width: 80, search: false },
     {
-      title: '用户名',
+      title: '关键词',
       dataIndex: 'keyword',
       hideInTable: true,
       fieldProps: { placeholder: '用户名/邮箱/手机号' },
@@ -25,7 +25,12 @@ export default function UserPage() {
       title: 'VIP',
       dataIndex: 'vip_level',
       width: 80,
-      search: false,
+      valueType: 'select',
+      valueEnum: {
+        0: { text: '普通用户', status: 'Default' },
+        1: { text: '月度VIP', status: 'Warning' },
+        2: { text: '年度VIP', status: 'Success' },
+      },
       render: (_, record) => record.vip_level > 0
         ? <Tag color="gold">VIP {record.vip_level}</Tag>
         : <Tag>普通</Tag>,
@@ -34,7 +39,12 @@ export default function UserPage() {
       title: '设备OS',
       dataIndex: 'device_platform',
       width: 100,
-      search: false,
+      valueType: 'select',
+      valueEnum: {
+        ios: { text: 'iOS', status: 'Processing' },
+        android: { text: 'Android', status: 'Success' },
+        other: { text: '其他', status: 'Default' },
+      },
       render: (_, record) => {
         const platform = record.device_platform
         if (!platform || platform === '-') return '-'
@@ -57,7 +67,16 @@ export default function UserPage() {
         </Tag>
       ),
     },
-    { title: '注册时间', dataIndex: 'created_at', width: 170, render: (_, r) => formatShortDateTime(r.created_at) },
+    {
+      title: '注册时间',
+      dataIndex: 'created_at',
+      width: 170,
+      valueType: 'dateRange',
+      search: {
+        transform: (value) => ({ start_date: value?.[0], end_date: value?.[1] }),
+      },
+      render: (_, r) => formatShortDateTime(r.created_at),
+    },
     {
       title: '操作',
       valueType: 'option',

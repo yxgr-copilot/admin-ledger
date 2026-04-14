@@ -54,7 +54,16 @@ export default function RecordPage() {
       ),
     },
     { title: '分类', dataIndex: 'category_name', width: 100, search: false },
-    { title: '日期', dataIndex: 'record_date', width: 120, search: false, render: (_, r) => formatDate(r.record_date) },
+    {
+      title: '日期',
+      dataIndex: 'record_date',
+      width: 140,
+      valueType: 'dateRange',
+      search: {
+        transform: (value) => ({ start_date: value?.[0], end_date: value?.[1] }),
+      },
+      render: (_, r) => formatDate(r.record_date),
+    },
     {
       title: '操作',
       valueType: 'option',
