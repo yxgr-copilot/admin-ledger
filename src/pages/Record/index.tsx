@@ -9,13 +9,34 @@ import { formatDate } from '@/utils/date'
 
 export default function RecordPage() {
   const columns: ProColumns<RecordItem>[] = [
-    { title: 'ID', dataIndex: 'id', width: 80 },
-    { title: '用户', dataIndex: 'username', width: 120 },
-    { title: '标题', dataIndex: 'title', ellipsis: true },
+    { title: 'ID', dataIndex: 'id', width: 80, search: false },
+    { title: '用户', dataIndex: 'username', width: 120, search: false },
+    {
+      title: '关键词',
+      dataIndex: 'keyword',
+      hideInTable: true,
+      fieldProps: { placeholder: '搜索标题' },
+    },
+    {
+      title: '类型',
+      dataIndex: 'type',
+      width: 80,
+      valueType: 'select',
+      valueEnum: {
+        income: { text: '收入', status: 'Success' },
+        expense: { text: '支出', status: 'Error' },
+      },
+      render: (_, record) => (
+        <Tag color={record.type === 'income' ? 'green' : 'red'}>
+          {record.type === 'income' ? '收入' : '支出'}
+        </Tag>
+      ),
+    },
     {
       title: '金额',
       dataIndex: 'amount',
       width: 120,
+      search: false,
       render: (_, record) => (
         <span style={{ color: record.type === 'income' ? '#52c41a' : '#ff4d4f', fontWeight: 'bold' }}>
           {record.type === 'income' ? '+' : '-'}¥{Number(record.amount).toFixed(2)}
@@ -32,8 +53,8 @@ export default function RecordPage() {
         </Tag>
       ),
     },
-    { title: '分类', dataIndex: 'category_name', width: 100 },
-    { title: '日期', dataIndex: 'record_date', width: 120, render: (_, r) => formatDate(r.record_date) },
+    { title: '分类', dataIndex: 'category_name', width: 100, search: false },
+    { title: '日期', dataIndex: 'record_date', width: 120, search: false, render: (_, r) => formatDate(r.record_date) },
     {
       title: '操作',
       valueType: 'option',
