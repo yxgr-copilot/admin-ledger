@@ -51,16 +51,6 @@ export default function RecordPage() {
         </span>
       ),
     },
-    {
-      title: '类型',
-      dataIndex: 'type',
-      width: 80,
-      render: (_, record) => (
-        <Tag color={record.type === 'income' ? 'green' : 'red'}>
-          {record.type === 'income' ? '收入' : '支出'}
-        </Tag>
-      ),
-    },
     { title: '分类', dataIndex: 'category_name', width: 100, search: false },
     {
       title: '日期',
