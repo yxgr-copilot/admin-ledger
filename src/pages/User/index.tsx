@@ -3,12 +3,16 @@
 // ProTable 展示用户列表，支持搜索/分页/操作
 import { ProTable } from '@ant-design/pro-components'
 import type { ProColumns } from '@ant-design/pro-components'
-import { Button, Tag, message, Popconfirm, Select } from 'antd'
+import { Button, Tag, message, Popconfirm } from 'antd'
+import { EyeOutlined } from '@ant-design/icons'
 import { getUserList, updateUserStatus, deleteUser } from '@/api/admin'
 import type { UserItem } from '@/api/admin'
 import { formatShortDateTime } from '@/utils/date'
+import { useState } from 'react'
+import UserDetailDrawer from '@/components/UserDetailDrawer'
 
 export default function UserPage() {
+  const [detailId, setDetailId] = useState<number | null>(null)
   // 表格列定义
   const columns: ProColumns<UserItem>[] = [
     {
@@ -89,8 +93,17 @@ export default function UserPage() {
     {
       title: '操作',
       valueType: 'option',
-      width: 150,
+      width: 180,
       render: (_, record) => [
+        <Button
+          key="detail"
+          type="link"
+          size="small"
+          icon={<EyeOutlined />}
+          onClick={() => setDetailId(record.id)}
+        >
+          详情
+        </Button>,
         <Button
           key="status"
           type="link"
@@ -116,7 +129,8 @@ export default function UserPage() {
   ]
 
   return (
-    <ProTable<UserItem>
+    <>
+      <ProTable<UserItem>
       headerTitle="用户管理"
       columns={columns}
       rowKey="id"
@@ -137,5 +151,11 @@ export default function UserPage() {
       }}
       toolBarRender={false}
     />
+      <UserDetailDrawer
+        userId={detailId}
+        open={detailId !== null}
+        onClose={() => setDetailId(null)}
+      />
+    </>
   )
 }
