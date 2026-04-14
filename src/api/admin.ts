@@ -194,6 +194,10 @@ export const deleteRole = (id: number) =>
 export const getAdminList = (params: PageParams) =>
   request.get<{ list: any[]; total: number }>('/admin/admin/list', { params })
 
+// 设备列表
+export const getDeviceList = (params: PageParams & { platform?: string; keyword?: string }) =>
+  request.get<{ list: any[]; total: number }>('/admin/device/list', { params })
+
 // 创建管理员
 export const createAdmin = (data: { username: string; password: string; roles: number[] }) =>
   request.post('/admin/admin', data)

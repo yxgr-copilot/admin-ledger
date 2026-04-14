@@ -2,7 +2,7 @@
 // 管理后台主布局 - 现代化设计
 import { Outlet, useNavigate, useLocation } from 'react-router-dom'
 import { ProLayout } from '@ant-design/pro-components'
-import { LogoutOutlined, UserOutlined, DashboardOutlined, TeamOutlined, FileTextOutlined, TagOutlined, SafetyCertificateOutlined, CrownOutlined } from '@ant-design/icons'
+import { LogoutOutlined, UserOutlined, DashboardOutlined, TeamOutlined, FileTextOutlined, TagOutlined, SafetyCertificateOutlined, CrownOutlined, MobileOutlined } from '@ant-design/icons'
 import { Dropdown, message, Avatar } from 'antd'
 import { useAuthStore } from '@/store/auth'
 import type { ReactNode } from 'react'
@@ -38,6 +38,11 @@ const menuData = [
     path: '/role',
     name: '角色管理',
     icon: <CrownOutlined />,
+  },
+  {
+    path: '/device',
+    name: '设备管理',
+    icon: <MobileOutlined />,
   },
 ]
 

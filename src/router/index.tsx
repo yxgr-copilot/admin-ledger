@@ -16,6 +16,7 @@ const Record = lazy(() => import('@/pages/Record'))
 const Category = lazy(() => import('@/pages/Category'))
 const Admin = lazy(() => import('@/pages/Admin'))
 const Role = lazy(() => import('@/pages/Role'))
+const Device = lazy(() => import('@/pages/Device'))
 
 // 包裹懒加载组件，显示加载状态
 const lazyLoad = (Component: React.LazyExoticComponent<() => ReactNode>) => (
@@ -53,6 +54,7 @@ export const routes: RouteObject[] = [
       { path: 'category', element: lazyLoad(Category) },
       { path: 'admin', element: lazyLoad(Admin) },
       { path: 'role', element: lazyLoad(Role) },
+      { path: 'device', element: lazyLoad(Device) },
     ],
   },
   {
