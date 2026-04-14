@@ -79,14 +79,14 @@ export default function UserPage() {
       columns={columns}
       rowKey="id"
       request={async (params) => {
-        const res: any = await getUserList({
+        const res = await getUserList({
           page: params.current ?? 1,
           size: params.pageSize ?? 20,
           keyword: params.keyword,
         })
         return {
-          data: res.data?.list || [],
-          total: res.data?.total || 0,
+          data: res.list || [],
+          total: res.total || 0,
           success: true,
         }
       }}

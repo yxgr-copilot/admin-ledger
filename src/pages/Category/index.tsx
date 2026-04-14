@@ -60,11 +60,10 @@ export default function CategoryPage() {
       columns={columns}
       rowKey="id"
       request={async () => {
-        const res: any = await getCategoryList()
-        const list: CategoryItem[] = res.data || []
+        const list = await getCategoryList()
         return {
-          data: list,
-          total: list.length,
+          data: list || [],
+          total: (list || []).length,
           success: true,
         }
       }}
@@ -74,7 +73,7 @@ export default function CategoryPage() {
           title="新增分类"
           trigger={<Button type="primary" icon={<PlusOutlined />}>新增分类</Button>}
           onFinish={async (values) => {
-            await createCategory(values as Partial<CategoryItem>)
+            await createCategory(values as { name: string; icon: string; type: string })
             message.success('创建成功')
             return true
           }}

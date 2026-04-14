@@ -36,28 +36,25 @@ export default function DashboardPage() {
   // 概览数据
   const { data: overview, isLoading: loadingOverview } = useQuery({
     queryKey: ['dashboard'],
-    queryFn: () => getDashboard() as any,
+    queryFn: () => getDashboard(),
   })
 
   // 趋势数据
   const { data: trend, isLoading: loadingTrend } = useQuery({
     queryKey: ['dashboard-trend'],
-    queryFn: () => getDashboardTrend({}) as any,
+    queryFn: () => getDashboardTrend({}),
   })
 
   // 分类占比
   const { data: categoryData } = useQuery({
     queryKey: ['dashboard-category', categoryType],
-    queryFn: () => {
-      const req = getDashboardCategory as any
-      return req({ year: 2025, month: 4, type: categoryType })
-    },
+    queryFn: () => getDashboardCategory({ year: 2025, month: 4, type: categoryType }),
   })
 
   // 设备分布
   const { data: deviceData } = useQuery({
     queryKey: ['dashboard-device'],
-    queryFn: () => getDashboardDevice() as any,
+    queryFn: () => getDashboardDevice(),
   })
 
   // 概览卡片数据

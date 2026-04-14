@@ -1,6 +1,6 @@
 // src/api/admin.ts
 // 管理后台 API 接口定义
-// 使用 Axios 封装所有后端接口
+// 响应拦截器已自动解包 data，所以这里直接定义业务数据类型
 import request from '@/utils/request'
 
 // ========== 类型定义 ==========
@@ -37,29 +37,6 @@ export interface PageParams {
   keyword?: string
 }
 
-export interface UserItem {
-  id: number
-  username: string | null
-  email: string | null
-  phone: string | null
-  vip_level: number
-  device_platform: string | null
-  status: number
-  created_at: string
-}
-
-export interface RecordItem {
-  id: number
-  user_id: number
-  username: string | null
-  title: string
-  amount: number
-  type: 'income' | 'expense'
-  category_name: string
-  record_date: string
-  created_at: string
-}
-
 export interface CategoryItem {
   id: number
   name: string
@@ -76,23 +53,45 @@ export interface RoleItem {
   code: string
   description: string
   is_preset: boolean
-  permissions: string[]
+  permissions: number[]
   status: number
 }
 
-export interface PermissionItem {
-  id: number
-  name: string
-  code: string
+export interface PermissionGroup {
   module: string
-  description: string
+  permissions: { id: number; name: string; code: string; module: string; description: string }[]
+}
+
+export interface UserItem {
+  id: number
+  username: string | null
+  email: string | null
+  phone: string | null
+  vip_level: number
+  device_platform: string
+  status: number
+  created_at: string
+}
+
+export interface RecordItem {
+  id: number
+  user_id: number
+  username: string | null
+  title: string
+  amount: string
+  type: 'income' | 'expense'
+  category_name: string
+  category_icon: string
+  note: string
+  record_date: string
+  created_at: string
 }
 
 // ========== 接口函数 ==========
 
 // 管理员登录
 export const adminLogin = (data: LoginParams) =>
-  request.post<any, LoginResult>('/admin/login', data)
+  request.post<LoginResult>('/admin/login', data)
 
 // 管理员登出
 export const adminLogout = () =>
@@ -100,47 +99,55 @@ export const adminLogout = () =>
 
 // 获取当前管理员信息
 export const getAdminProfile = () =>
-  request.get<any, LoginResult>('/admin/profile')
+  request.get<LoginResult>('/admin/profile')
 
 // 数据大盘
 export const getDashboard = () =>
-  request.get<any, DashboardData>('/admin/dashboard')
+  request.get<DashboardData>('/admin/dashboard')
 
 // 趋势数据
-export const getDashboardTrend = (params: { year?: number; month?: number }) =>
-  request.get('/admin/dashboard/trend', { params })
+export const getDashboardTrend = (params: { year?: number }) =>
+  request.get<any>('/admin/dashboard/trend', { params })
 
 // 分类占比
-export const getDashboardCategory = (params: { year?: number; month?: number }) =>
-  request.get('/admin/dashboard/category', { params })
+export const getDashboardCategory = (params: { year?: number; month?: number; type?: string }) =>
+  request.get<any[]>('/admin/dashboard/category', { params })
 
 // 设备分布
 export const getDashboardDevice = () =>
-  request.get('/admin/dashboard/device')
+  request.get<any[]>('/admin/dashboard/device')
 
 // 设备型号下钻
 export const getDeviceModels = (params: { platform: string }) =>
   request.get('/admin/dashboard/device/models', { params })
 
 // 用户列表
-export const getUserList = (params: PageParams) =>
-  request.get<any, { list: UserItem[]; total: number }>('/admin/user/list', { params })
+export const getUserList = (params: PageParams & { keyword?: string }) =>
+  request.get<{ list: any[]; total: number }>('/admin/user/list', { params })
 
 // 用户详情
 export const getUserDetail = (id: number) =>
   request.get(`/admin/user/${id}`)
 
+// 用户记录
+export const getUserRecords = (id: number, params: PageParams) =>
+  request.get<{ list: any[]; total: number }>(`/admin/user/${id}/records`, { params })
+
+// 用户自定义分类
+export const getUserCategories = (id: number) =>
+  request.get<any[]>(`/admin/user/${id}/categories`)
+
 // 禁用/启用用户
 export const updateUserStatus = (id: number, status: number) =>
-  request.put(`/admin/user/${id}/status`, { status })
+  request.post(`/admin/user/${id}/status`, { status })
 
 // 删除用户
 export const deleteUser = (id: number) =>
   request.delete(`/admin/user/${id}`)
 
 // 全局记录列表
-export const getRecordList = (params: PageParams & { type?: string; category_id?: number; start_date?: string; end_date?: string }) =>
-  request.get<any, { list: RecordItem[]; total: number }>('/admin/record/list', { params })
+export const getRecordList = (params: PageParams & { type?: string; keyword?: string; start_date?: string; end_date?: string }) =>
+  request.get<{ list: any[]; total: number }>('/admin/record/list', { params })
 
 // 删除记录
 export const deleteRecord = (id: number) =>
@@ -148,10 +155,10 @@ export const deleteRecord = (id: number) =>
 
 // 分类列表
 export const getCategoryList = (params?: { type?: string }) =>
-  request.get<any, CategoryItem[]>('/admin/category/list', { params })
+  request.get<CategoryItem[]>('/admin/category/list', { params })
 
 // 新增分类
-export const createCategory = (data: Partial<CategoryItem>) =>
+export const createCategory = (data: { name: string; icon: string; type: string }) =>
   request.post('/admin/category', data)
 
 // 编辑分类
@@ -162,12 +169,16 @@ export const updateCategory = (id: number, data: Partial<CategoryItem>) =>
 export const deleteCategory = (id: number) =>
   request.delete(`/admin/category/${id}`)
 
+// 权限列表
+export const getPermissionList = () =>
+  request.get<PermissionGroup[]>('/admin/permission/list')
+
 // 角色列表
 export const getRoleList = () =>
-  request.get<any, RoleItem[]>('/admin/role/list')
+  request.get<RoleItem[]>('/admin/role/list')
 
 // 创建角色
-export const createRole = (data: { name: string; code: string; description: string; permissions: string[] }) =>
+export const createRole = (data: { name: string; code: string; description: string; permissions: number[] }) =>
   request.post('/admin/role', data)
 
 // 编辑角色
@@ -178,20 +189,16 @@ export const updateRole = (id: number, data: Partial<RoleItem>) =>
 export const deleteRole = (id: number) =>
   request.delete(`/admin/role/${id}`)
 
-// 权限列表
-export const getPermissionList = () =>
-  request.get<any, PermissionItem[]>('/admin/permission/list')
-
 // 管理员列表
 export const getAdminList = (params: PageParams) =>
-  request.get('/admin/admin/list', { params })
+  request.get<{ list: any[]; total: number }>('/admin/admin/list', { params })
 
 // 创建管理员
 export const createAdmin = (data: { username: string; password: string; roles: number[] }) =>
   request.post('/admin/admin', data)
 
 // 编辑管理员
-export const updateAdmin = (id: number, data: { roles: number[] }) =>
+export const updateAdmin = (id: number, data: { roles?: number[]; status?: number }) =>
   request.put(`/admin/admin/${id}`, data)
 
 // 删除管理员

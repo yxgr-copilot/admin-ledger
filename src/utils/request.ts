@@ -1,11 +1,11 @@
 // src/utils/request.ts
 // HTTP 请求封装（基于 Axios）
 // 统一处理请求头、Token、错误响应
-import axios from 'axios'
+import axios, { type AxiosRequestConfig } from 'axios'
 import { useAuthStore } from '@/store/auth'
 
 // 创建 Axios 实例
-const request = axios.create({
+const instance = axios.create({
   baseURL: '/api/v1',
   timeout: 15000,
   headers: {
@@ -14,7 +14,7 @@ const request = axios.create({
 })
 
 // 请求拦截器：自动添加 Token
-request.interceptors.request.use(
+instance.interceptors.request.use(
   (config) => {
     const token = useAuthStore.getState().token
     if (token) {
@@ -25,19 +25,16 @@ request.interceptors.request.use(
   (error) => Promise.reject(error),
 )
 
-// 响应拦截器：统一处理错误
-request.interceptors.response.use(
+// 响应拦截器：统一处理错误，返回内层 data
+instance.interceptors.response.use(
   (response) => {
     const res = response.data
-    // 业务状态码非200，抛出错误
     if (res.code !== 200) {
       return Promise.reject(new Error(res.message || '请求失败'))
     }
-    // 返回内层 data（业务数据）
     return res.data
   },
   (error) => {
-    // 401 未认证，自动登出
     if (error.response?.status === 401) {
       useAuthStore.getState().logout()
       window.location.href = '/login'
@@ -45,5 +42,20 @@ request.interceptors.response.use(
     return Promise.reject(error)
   },
 )
+
+// 封装请求方法，类型对齐（拦截器返回 T 而非 AxiosResponse<T>）
+const request = {
+  get: <T = any>(url: string, config?: AxiosRequestConfig) =>
+    instance.get<any, T>(url, config),
+
+  post: <T = any>(url: string, data?: any, config?: AxiosRequestConfig) =>
+    instance.post<any, T>(url, data, config),
+
+  put: <T = any>(url: string, data?: any, config?: AxiosRequestConfig) =>
+    instance.put<any, T>(url, data, config),
+
+  delete: <T = any>(url: string, config?: AxiosRequestConfig) =>
+    instance.delete<any, T>(url, config),
+}
 
 export default request

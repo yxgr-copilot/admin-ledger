@@ -17,7 +17,7 @@ export default function RecordPage() {
       width: 120,
       render: (_, record) => (
         <span style={{ color: record.type === 'income' ? '#52c41a' : '#ff4d4f', fontWeight: 'bold' }}>
-          {record.type === 'income' ? '+' : '-'}¥{record.amount.toFixed(2)}
+          {record.type === 'income' ? '+' : '-'}¥{Number(record.amount).toFixed(2)}
         </span>
       ),
     },
@@ -54,12 +54,12 @@ export default function RecordPage() {
       columns={columns}
       rowKey="id"
       request={async (params) => {
-        const res: any = await getRecordList({
+        const res = await getRecordList({
           page: params.current ?? 1,
           size: params.pageSize ?? 20,
           type: params.type,
         })
-        return { data: res.data?.list || [], total: res.data?.total || 0, success: true }
+        return { data: res.list || [], total: res.total || 0, success: true }
       }}
     />
   )
