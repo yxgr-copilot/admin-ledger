@@ -26,6 +26,7 @@ export default function UserPage() {
       hideInTable: true,
       fieldProps: { placeholder: '用户名/邮箱/手机号' },
     },
+    { title: 'UID', dataIndex: 'uid', width: 100, search: false, copyable: true },
     { title: '用户名', dataIndex: 'username', width: 120, search: false, copyable: true },
     { title: '邮箱', dataIndex: 'email', search: false, copyable: true, ellipsis: true },
     { title: '手机号', dataIndex: 'phone', search: false, copyable: true },

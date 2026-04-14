@@ -64,6 +64,7 @@ export interface PermissionGroup {
 
 export interface UserItem {
   id: number
+  uid: string
   username: string | null
   email: string | null
   phone: string | null
